@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits - LUNÉORA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6F4E37;
+            --secondary: #B59B7B;
+            --light-primary: #E9DCD4;
+            --accent: #C4A88A;
+            --text: #333333;
+            --text-light: #595959;
+            --bg: #ffffff;
+            --shadow: rgba(111, 78, 55, 0.1);
+            --hover-shadow: rgba(111, 78, 55, 0.2);
+            --success: #2D7A3E;
+            --warning: #F59E0B;
+            --danger: #DC2626;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #ffffff;
+            padding: 0;
+            margin: 0;
+        }
+
+        .products-section {
+            background: #ffffff;
+            padding: 50px 20px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #595959;
+            font-size: 14px;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Product Grid */
+        .products-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(111, 78, 55, 0.08);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Product Card - Premium Medium Size */
+        .product-card {
+            background: var(--bg);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 28px rgba(111, 78, 55, 0.1);
+            border: 1.5px solid rgba(111, 78, 55, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            min-height: 380px;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            z-index: 3;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(111, 78, 55, 0.25);
+            border-color: var(--primary);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Product Image - Medium Premium Size */
+        .product-image-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: all 0.4s ease;
+            filter: brightness(0.95) saturate(1.1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+            filter: brightness(1) saturate(1.3);
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--danger) 0%, #EF4444 100%);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            box-shadow: 0 3px 12px rgba(220, 38, 38, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Product Overlay */
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg, 
+                rgba(111, 78, 55, 0.5) 0%, 
+                rgba(111, 78, 55, 0.3) 50%,
+                rgba(181, 155, 123, 0.4) 100%
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-view-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 22px 18px;
+            background: var(--bg);
+            position: relative;
+            z-index: 2;
+            height: calc(100% - 200px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 42px;
+        }
+
+        .product-card:hover .product-name {
+            color: var(--primary);
+        }
+
+        /* Reviews */
+        .product-reviews {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #d1d5db;
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+
+        .star.filled {
+            color: var(--warning);
+        }
+
+        .review-count {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-left: 4px;
+        }
+
+        .review-average {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Pricing */
+        .product-pricing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .price-current {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-before {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .price-currency {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            width: 100%;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(111, 78, 55, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* View More Button */
+        .view-more-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .view-more-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(111, 78, 55, 0.3);
+        }
+
+        .view-more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .view-more-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(111, 78, 55, 0.4);
+        }
+
+        .view-more-btn:hover::before {
+            left: 100%;
+        }
+
+        .view-more-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .products-section {
+            animation: scaleIn 0.8s ease-out;
+        }
+
+        /* Mobile Responsive - 2 Products */
+        @media (max-width: 768px) {
+            .products-section {
+                padding: 30px 15px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .section-subtitle {
+                font-size: 14px;
+                color: #595959;
+            }
+
+            .products-wrapper {
+                padding: 25px 15px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .product-card {
+                min-height: 320px;
+            }
+
+            .product-image-container {
+                height: 160px;
+            }
+
+            .product-info {
+                padding: 16px 12px;
+                height: calc(100% - 160px);
+            }
+
+            .product-name {
+                font-size: 14px;
+                margin-bottom: 8px;
+                min-height: 38px;
+            }
+
+            .price-current {
+                font-size: 15px;
+            }
+
+            .price-before {
+                font-size: 12px;
+            }
+
+            .cta-button {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .discount-badge {
+                padding: 6px 10px;
+                font-size: 10px;
+                top: 10px;
+                right: 10px;
+            }
+
+            .stars {
+                gap: 1px;
+            }
+
+            .star {
+                font-size: 12px;
+            }
+
+            .review-count {
+                font-size: 11px;
+            }
+
+            .review-average {
+                font-size: 11px;
+            }
+
+            .view-more-btn {
+                padding: 14px 30px;
+                font-size: 14px;
+            }
+        }
+
+        /* Tablet Responsive - 3 Products */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .product-card {
+                min-height: 360px;
+            }
+
+            .product-image-container {
+                height: 180px;
+            }
+
+            .product-info {
+                height: calc(100% - 180px);
+            }
+        }
+
+        /* Hidden products initially */
+        .product-card.hidden {
+            display: none;
+        }
+
+        .product-card.show-animation {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .product-card,
+            .cta-button,
+            .view-more-btn,
+            .product-image,
+            .discount-badge {
+                transition: none;
+                animation: none;
+            }
+            
+            .products-section,
+            .product-card {
+                animation: none;
+                opacity: 1;
+            }
+        }
+
+        .product-card:focus,
+        .cta-button:focus,
+        .view-more-btn:focus,
+        .quick-view-btn:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            .product-card {
+                border: 2px solid var(--text);
+            }
+        }
+
+        /* Browse All Button */
+        .browse-all-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--light-primary) 100%);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .browse-all-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(111, 78, 55, 0.3);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Nos Produits Phares</h2>
+            <p class="section-subtitle">Découvrez notre sélection de cosmétiques naturels et bio, plébiscités par nos clientes pour leur efficacité exceptionnelle.</p>
+        </div>
+        
+        <div class="products-wrapper">
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://cdn.youcan.shop/stores/c795db5cea64aae47157edb49a145ffe/others/9pj9QEikJrY838lCXgvRUfUTRwPcheEWJMtl78Ac.png" 
+                             alt="Sérum Éclat Vitamine C LUNÉORA" 
+                             class="product-image"
+                             loading="eager">
+                        <div class="discount-badge">-25%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Sérum Éclat Vitamine C - Anti-âge Intensif</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                            </div>
+                            <span class="review-average">4.9</span>
+                            <span class="review-count">(127 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">37<span class="price-currency">€</span></span>
+                            <span class="price-before">49€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://i.postimg.cc/XJCyW0WH/cheveux-cat-image.jpg" 
+                             alt="Masque Réparateur Cheveux LUNÉORA" 
+                             class="product-image"
+                             loading="lazy">
+                        <div class="discount-badge">-20%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Masque Réparateur Cheveux - Hydratation Profonde</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star"></i>
+                            </div>
+                            <span class="review-average">4.7</span>
+                            <span class="review-count">(89 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">28<span class="price-currency">€</span></span>
+                            <span class="price-before">35€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://i.postimg.cc/GtnThShc/corps-cat.jpg" 
+                             alt="Crème Corps Nourrissante LUNÉORA" 
+                             class="product-image"
+                             loading="lazy">
+                        <div class="discount-badge">-30%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Crème Corps Nourrissante - Beurre de Karité Bio</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                            </div>
+                            <span class="review-average">4.8</span>
+                            <span class="review-count">(156 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">21<span class="price-currency">€</span></span>
+                            <span class="price-before">30€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://i.postimg.cc/Rh163QNw/solaire-cat-image.jpg" 
+                             alt="Crème Solaire SPF50 LUNÉORA" 
+                             class="product-image"
+                             loading="lazy">
+                        <div class="discount-badge">-15%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Crème Solaire SPF50 - Protection Naturelle</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star"></i>
+                            </div>
+                            <span class="review-average">4.6</span>
+                            <span class="review-count">(73 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">32<span class="price-currency">€</span></span>
+                            <span class="price-before">38€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 5 - Initially Hidden -->
+                <div class="product-card hidden">
+                    <div class="product-image-container">
+                        <img src="https://cdn.youcan.shop/stores/c795db5cea64aae47157edb49a145ffe/others/9pj9QEikJrY838lCXgvRUfUTRwPcheEWJMtl78Ac.png" 
+                             alt="Huile Précieuse Visage LUNÉORA" 
+                             class="product-image"
+                             loading="lazy">
+                        <div class="discount-badge">-18%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Huile Précieuse Visage - Régénération Nocturne</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                            </div>
+                            <span class="review-average">4.9</span>
+                            <span class="review-count">(203 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">41<span class="price-currency">€</span></span>
+                            <span class="price-before">50€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 6 - Initially Hidden -->
+                <div class="product-card hidden">
+                    <div class="product-image-container">
+                        <img src="https://i.postimg.cc/XJCyW0WH/cheveux-cat-image.jpg" 
+                             alt="Shampooing Purifiant LUNÉORA" 
+                             class="product-image"
+                             loading="lazy">
+                        <div class="discount-badge">-22%</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Voir Détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Shampooing Purifiant - Cuir Chevelu Sensible</h3>
+                        <div class="product-reviews">
+                            <div class="stars">
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star filled"></i>
+                                <i class="fas fa-star star"></i>
+                            </div>
+                            <span class="review-average">4.5</span>
+                            <span class="review-count">(94 avis)</span>
+                        </div>
+                        <div class="product-pricing">
+                            <span class="price-current">23<span class="price-currency">€</span></span>
+                            <span class="price-before">29€</span>
+                        </div>
+                        <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View More Button -->
+        <div class="view-more-container">
+            <button class="view-more-btn" id="viewMoreBtn">
+                <i class="fas fa-plus-circle"></i> Voir Plus
+            </button>
+            <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="browse-all-btn" target="_blank">
+                <i class="fas fa-external-link-alt"></i> Voir Tout
+            </a>
+        </div>
+    </section>
+
+    <script>
+        class PremiumProductViewer {
+            constructor() {
+                this.productsGrid = document.getElementById('productsGrid');
+                this.products = document.querySelectorAll('.product-card');
+                this.viewMoreBtn = document.getElementById('viewMoreBtn');
+                this.isExpanded = false;
+                
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.animateProducts();
+                this.handleResponsive();
+                this.setupInitialView();
+                
+                // Responsive handling
+                window.addEventListener('resize', () => {
+                    this.handleResponsive();
+                });
+            }
+
+            setupInitialView() {
+                // Show only first 4 products on desktop, 4 on mobile (2x2)
+                const allProducts = Array.from(this.products);
+                const visibleCount = 4; // Both desktop and mobile show 4 initially
+                
+                allProducts.forEach((product, index) => {
+                    if (index < visibleCount) {
+                        product.classList.remove('hidden');
+                    } else {
+                        product.classList.add('hidden');
+                    }
+                });
+            }
+            
+            bindEvents() {
+                // Quick view buttons
+                const quickViewBtns = document.querySelectorAll('.quick-view-btn');
+                quickViewBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.handleQuickView(e.target);
+                    });
+                });
+                
+                // CTA buttons tracking
+                const ctaButtons = document.querySelectorAll('.cta-button');
+                ctaButtons.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.handleCTAClick(e.target);
+                    });
+                });
+                
+                // Product card clicks
+                this.products.forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        if (!e.target.closest('.cta-button') && !e.target.closest('.quick-view-btn')) {
+                            this.handleProductClick(card);
+                        }
+                    });
+                });
+
+                // View More/Less button
+                if (this.viewMoreBtn) {
+                    this.viewMoreBtn.addEventListener('click', () => {
+                        this.handleViewToggle();
+                    });
+                }
+            }
+            
+            handleQuickView(btn) {
+                const productCard = btn.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                
+                // Animation feedback
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 150);
+                
+                console.log(`Quick view for: ${productName}`);
+            }
+            
+            handleCTAClick(btn) {
+                const productCard = btn.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                
+                // Animation feedback
+                btn.style.transform = 'translateY(2px)';
+                const originalContent = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ajout...';
+                
+                setTimeout(() => {
+                    btn.style.transform = 'translateY(-2px)';
+                    btn.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalContent;
+                        btn.style.transform = 'translateY(0)';
+                    }, 1500);
+                }, 800);
+                
+                console.log(`Purchase: ${productName}`);
+            }
+            
+            handleProductClick(card) {
+                const productName = card.querySelector('.product-name').textContent;
+                console.log(`Product clicked: ${productName}`);
+                
+                // Animation feedback
+                card.style.transform = 'translateY(-6px) scale(1.01)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            }
+
+            handleViewToggle() {
+                // Animation feedback for button
+                this.viewMoreBtn.style.transform = 'translateY(2px) scale(0.98)';
+                
+                if (!this.isExpanded) {
+                    // Show more products
+                    this.showMoreProducts();
+                } else {
+                    // Show less products
+                    this.showLessProducts();
+                }
+            }
+
+            showMoreProducts() {
+                const originalContent = this.viewMoreBtn.innerHTML;
+                this.viewMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Chargement...';
+                this.viewMoreBtn.disabled = true;
+                
+                setTimeout(() => {
+                    const hiddenProducts = document.querySelectorAll('.product-card.hidden');
+                    
+                    // Show the 2 additional products (products 5 and 6)
+                    hiddenProducts.forEach((product, index) => {
+                        setTimeout(() => {
+                            product.classList.remove('hidden');
+                            product.classList.add('show-animation');
+                            
+                            // Re-bind events for newly shown products
+                            this.bindProductEvents(product);
+                        }, index * 200);
+                    });
+                    
+                    // Update button
+                    setTimeout(() => {
+                        this.viewMoreBtn.innerHTML = '<i class="fas fa-minus-circle"></i> Voir Moins';
+                        this.viewMoreBtn.style.transform = 'translateY(-3px) scale(1.05)';
+                        this.viewMoreBtn.disabled = false;
+                        this.isExpanded = true;
+                        
+                        setTimeout(() => {
+                            this.viewMoreBtn.style.transform = '';
+                        }, 300);
+                    }, 400);
+                    
+                }, 600);
+            }
+
+            showLessProducts() {
+                const originalContent = this.viewMoreBtn.innerHTML;
+                this.viewMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Réduction...';
+                this.viewMoreBtn.disabled = true;
+                
+                setTimeout(() => {
+                    const allProducts = Array.from(this.products);
+                    const visibleCount = 4; // Show only first 4 products (normal view)
+                    
+                    allProducts.forEach((product, index) => {
+                        if (index >= visibleCount) {
+                            product.classList.add('hidden');
+                            product.classList.remove('show-animation');
+                        }
+                    });
+                    
+                    // Update button
+                    this.viewMoreBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Voir Plus';
+                    this.viewMoreBtn.style.transform = 'translateY(-3px) scale(1.05)';
+                    this.viewMoreBtn.disabled = false;
+                    this.isExpanded = false;
+                    
+                    // Scroll back to products section
+                    document.querySelector('.products-section').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    setTimeout(() => {
+                        this.viewMoreBtn.style.transform = '';
+                    }, 300);
+                    
+                }, 400);
+            }
+
+            bindProductEvents(product) {
+                // Bind events for a single product
+                const quickViewBtn = product.querySelector('.quick-view-btn');
+                const ctaButton = product.querySelector('.cta-button');
+                
+                if (quickViewBtn) {
+                    quickViewBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.handleQuickView(e.target);
+                    });
+                }
+                
+                if (ctaButton) {
+                    ctaButton.addEventListener('click', (e) => {
+                        this.handleCTAClick(e.target);
+                    });
+                }
+                
+                product.addEventListener('click', (e) => {
+                    if (!e.target.closest('.cta-button') && !e.target.closest('.quick-view-btn')) {
+                        this.handleProductClick(product);
+                    }
+                });
+            }
+            
+            animateProducts() {
+                const visibleProducts = document.querySelectorAll('.product-card:not(.hidden)');
+                visibleProducts.forEach((product, index) => {
+                    product.style.animationDelay = `${index * 0.1}s`;
+                });
+            }
+            
+            handleResponsive() {
+                const screenWidth = window.innerWidth;
+                
+                if (screenWidth <= 768) {
+                    // Mobile: 2x2 grid
+                    this.productsGrid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+                } else if (screenWidth <= 1024) {
+                    // Tablet: 3 products
+                    this.productsGrid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+                } else {
+                    // Desktop: 4 products
+                    this.productsGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+                }
+
+                // Reset view when screen size changes
+                if (!this.isExpanded) {
+                    this.setupInitialView();
+                }
+            }
+            
+            // Method to add new products dynamically
+            addProduct(productData) {
+                const productHTML = this.createProductHTML(productData);
+                this.productsGrid.insertAdjacentHTML('beforeend', productHTML);
+                
+                // Reinit events for new product
+                const newProduct = this.productsGrid.lastElementChild;
+                this.bindProductEvents(newProduct);
+            }
+            
+            createProductHTML(data) {
+                return `
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="${data.image}" alt="${data.name}" class="product-image" loading="lazy">
+                            ${data.discount ? `<div class="discount-badge">${data.discount}</div>` : ''}
+                            <div class="product-overlay">
+                                <button class="quick-view-btn">Voir Détails</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${data.name}</h3>
+                            <div class="product-reviews">
+                                <div class="stars">
+                                    ${this.generateStars(data.rating)}
+                                </div>
+                                <span class="review-average">${data.rating}</span>
+                                <span class="review-count">(${data.reviewCount} avis)</span>
+                            </div>
+                            <div class="product-pricing">
+                                <span class="price-current">${data.priceAfter}<span class="price-currency">€</span></span>
+                                ${data.priceBefore ? `<span class="price-before">${data.priceBefore}€</span>` : ''}
+                            </div>
+                            <a href="https://luneoracosmiteques.com/collections/luneora-skincare" class="cta-button" target="_blank">
+                                <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            generateStars(rating) {
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(rating)) {
+                        starsHTML += '<i class="fas fa-star star filled"></i>';
+                    } else {
+                        starsHTML += '<i class="fas fa-star star"></i>';
+                    }
+                }
+                return starsHTML;
+            }
+        }
+
+        // Initialize the product viewer when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new PremiumProductViewer();
+        });
+    </script>
+</body>
+</html>
